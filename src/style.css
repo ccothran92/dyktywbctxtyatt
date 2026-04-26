@@ -72,6 +72,70 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 .landing-form button:hover { background: #333; transform: translateY(-1px); }
 .landing-form button:active { transform: translateY(0); }
 
+/* ── Mode selector (landing) ──────────────────────────────── */
+.mode-selector {
+  margin-top: 2rem;
+  text-align: left;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mode-selector-label {
+  font-family: var(--font-sans);
+  font-size: .62rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--text-faint);
+  margin-bottom: .6rem;
+}
+
+.mode-options { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+.mode-option { display: block; cursor: pointer; }
+.mode-option input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+
+.mode-option-card {
+  padding: .65rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color .15s, box-shadow .15s;
+  min-width: 160px;
+}
+.mode-option input:checked + .mode-option-card {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(155,107,43,.12);
+}
+.mode-option-card:hover { border-color: var(--accent-warm); }
+
+.mode-option-label {
+  font-family: var(--font-sans);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: .2rem;
+}
+.mode-option-desc {
+  font-family: var(--font-sans);
+  font-size: .72rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ── Mode badge in feed header ────────────────────────────── */
+.mode-badge {
+  font-family: var(--font-sans);
+  font-size: .6rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text-faint);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+#dyk-header { gap: 1rem; }
+
 .landing-error {
   margin-top: .75rem; color: #b00;
   font-family: var(--font-sans); font-size: .9rem; min-height: 1.2em;
@@ -116,8 +180,13 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 
 .age-card--current {
   background: var(--card-cur-bg);
-  box-shadow: var(--shadow-md);
-  outline: 1.5px solid rgba(155, 107, 43, .22);
+  box-shadow:
+    0 0 0 1.5px rgba(155,107,43,.3),
+    0 8px 32px rgba(155,107,43,.16),
+    0 2px 8px rgba(0,0,0,.08);
+  border-left: 3px solid var(--accent);
+  margin-left: 1rem;
+  margin-right: 1rem;
 }
 
 /* Loading skeleton */
@@ -173,15 +242,31 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 }
 .age-card--current .card-period { font-size: 1.9rem; color: var(--accent); }
 
-.card-age-label {
+.card-age-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .05rem;
+  flex-shrink: 0;
+}
+.card-age-eyebrow {
   font-family: var(--font-sans);
-  font-size: .62rem;
+  font-size: .55rem;
   text-transform: uppercase;
-  letter-spacing: .14em;
+  letter-spacing: .16em;
   color: var(--text-faint);
   white-space: nowrap;
 }
-.age-card--current .card-age-label { color: var(--accent-warm); font-weight: 600; }
+.card-age-num {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+  color: var(--text-muted);
+}
+.age-card--current .card-age-eyebrow { color: var(--accent); }
+.age-card--current .card-age-num { font-size: 1.4rem; color: var(--accent); }
 
 /* ── DYK statement ────────────────────────────────────────── */
 .card-dyk {
@@ -380,3 +465,92 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
   letter-spacing: -.04em; line-height: 1;
   color: var(--text);
 }
+
+/* ── V2 inner scroll container ────────────────────────────── */
+.v2-inner-scroll {
+  height: 55vh;
+  min-height: 280px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain; /* prevents outer page scroll bleed */
+  overflow-anchor: none;
+  border-top: 1px solid var(--border);
+}
+
+.v2-inner-sentinel { height: 1px; width: 100%; }
+
+/* ── Date group ───────────────────────────────────────────── */
+.v2-date-group { border-bottom: 1px solid var(--border); }
+.v2-date-group:last-of-type { border-bottom: none; }
+
+.v2-date-group--loading {
+  padding: .75rem 1.75rem;
+}
+
+.v2-date-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--card-bg);
+  padding: .45rem 1.75rem;
+  font-family: var(--font-sans);
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.v2-date-group--mirror .v2-date-header {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-bottom-color: rgba(155,107,43,.2);
+}
+
+.age-card--current .v2-date-header { background: var(--card-cur-bg); }
+.age-card--current .v2-date-group--mirror .v2-date-header { background: var(--accent-light); }
+
+/* ── Year event rows ──────────────────────────────────────── */
+.year-event {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: .75rem;
+  align-items: baseline;
+  padding: .65rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+  transition: background .12s;
+}
+.year-event:last-child { border-bottom: none; }
+.year-event:hover { background: rgba(0,0,0,.02); }
+
+.year-event--mirror {
+  background: var(--accent-light) !important;
+}
+
+.year-tag {
+  font-family: var(--font-sans);
+  font-size: .7rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.year-event--mirror .year-tag {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.year-text {
+  font-size: .93rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.year-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 2px;
+  transition: text-decoration-color .15s;
+}
+.year-text a:hover { text-decoration-color: var(--accent); }

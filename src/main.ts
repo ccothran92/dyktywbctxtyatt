@@ -3,11 +3,15 @@ import { renderLanding } from './landing'
 import { renderFeed } from './feed'
 import { renderSidebar } from './clock'
 import { getMirrorDate, getCurrentAgeYears, MONTH_NAMES } from './date-utils'
+import { v2Mode } from './modes/v2'
+import type { AnalysisMode } from './modes/types'
 import type { AppState } from './types'
+
+const MODES: AnalysisMode[] = [v2Mode]
 
 const app = document.getElementById('app')!
 
-function showFeed(birthDate: Date) {
+function showFeed(birthDate: Date, mode: AnalysisMode): void {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
@@ -35,7 +39,7 @@ function showFeed(birthDate: Date) {
         birthYear,
       )
 
-      const feed = renderFeed(state, setViewingAge)
+      const feed = renderFeed(mode, state, setViewingAge)
       app.appendChild(feed)
 
       const layout = feed.querySelector('#feed-layout')
@@ -45,4 +49,4 @@ function showFeed(birthDate: Date) {
 }
 
 app.innerHTML = ''
-app.appendChild(renderLanding(showFeed))
+app.appendChild(renderLanding(MODES, showFeed))
